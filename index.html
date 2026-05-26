@@ -1,0 +1,160 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediTrack - Suivi des Médicaments</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <h1>MediTrack</h1>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Suivez vos médicaments facilement</h2>
+      <p>
+        Gérez vos traitements, ajoutez vos médicaments,
+        recherchez des informations médicales et sauvegardez
+        vos données automatiquement.
+      </p>
+
+      
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1200&auto=format&fit=crop"
+        alt="medical"
+      >
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="container" id="medicaments">
+
+    <div class="card">
+      <h2>Ajouter un médicament</h2>
+
+      <form id="medForm">
+
+        <div class="input-group">
+          <label>Nom du médicament</label>
+          <input type="text" id="name" placeholder="Ex: Doliprane" required>
+        </div>
+
+        <div class="input-group">
+          <label>Dosage</label>
+          <input type="text" id="dosage" placeholder="500mg" required>
+        </div>
+
+        <div class="input-group">
+          <label>Heure de prise</label>
+          <input type="time" id="time" required>
+        </div>
+
+        <div class="input-group">
+          <label>Type</label>
+
+          <select id="type">
+            <option>Comprimé</option>
+            <option>Sirop</option>
+            <option>Injection</option>
+            <option>Capsule</option>
+          </select>
+        </div>
+
+        <button type="submit" class="add-btn">
+          <i class="fa-solid fa-plus"></i>
+          Ajouter
+        </button>
+
+      </form>
+    </div>
+
+    <!-- AJAX API -->
+    <div class="card api-card">
+
+      <h2>Recherche Médicale </h2>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchMedicine"
+          placeholder="Chercher un médicament..."
+        >
+
+        <button id="searchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Rechercher
+        </button>
+      </div>
+
+      <div id="apiResult"></div>
+
+    </div>
+
+  </section>
+
+  <!-- LIST -->
+  <section class="list-section">
+
+    <div class="list-header">
+      <h2>Liste des Médicaments</h2>
+
+      <button id="clearBtn">
+        <i class="fa-solid fa-trash"></i>
+        Tout supprimer
+      </button>
+    </div>
+
+    <div id="medicineList"></div>
+
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="stats">
+
+    <div class="stat-box">
+      <i class="fa-solid fa-capsules"></i>
+      <h3 id="totalMed">0</h3>
+      <p>Médicaments</p>
+    </div>
+
+    <div class="stat-box">
+      <i class="fa-solid fa-clock"></i>
+      <h3 id="todayDose">0</h3>
+      <p>Prises prévues</p>
+    </div>
+
+    <div class="stat-box">
+      <i class="fa-solid fa-heart"></i>
+      <h3>100%</h3>
+      <p>Suivi santé</p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <p>© 2026 MediTrack - Projet JavaScript FrontEnd</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
